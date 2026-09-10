@@ -305,7 +305,7 @@ const s = StyleSheet.create({
 });
 
 function formatAddressLines(addr: Invoice["from"]) {
-  const lines = [addr.name, addr.website, addr.email].filter(Boolean);
+  const lines = [addr.name, addr.phone, addr.website, addr.email].filter(Boolean);
   const addressParts = [addr.street, addr.city, addr.state, addr.postalCode]
     .filter(Boolean)
     .join(", ");

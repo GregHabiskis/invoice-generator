@@ -53,7 +53,7 @@ const SPACING = {
 
 // --- Height estimation ---
 function estimateAddressHeight(addr: Address): number {
-  const lines = [addr.name, addr.website, addr.email].filter(Boolean).length;
+  const lines = [addr.name, addr.phone, addr.website, addr.email].filter(Boolean).length;
   const addressParts = [addr.street, addr.city, addr.state, addr.postalCode]
     .filter(Boolean)
     .join(", ");

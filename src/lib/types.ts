@@ -1,5 +1,6 @@
 export interface Address {
   name: string;
+  phone: string;
   website: string;
   email: string;
   street: string;

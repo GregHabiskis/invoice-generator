@@ -25,7 +25,7 @@ interface InvoicePreviewProps {
 // --- Shared rendering helpers (used by both preview & PDF) ---
 
 function formatAddressLines(addr: Invoice["from"]) {
-  const lines = [addr.name, addr.website, addr.email].filter(Boolean);
+  const lines = [addr.name, addr.phone, addr.website, addr.email].filter(Boolean);
   const addressParts = [addr.street, addr.city, addr.state, addr.postalCode]
     .filter(Boolean)
     .join(", ");
@@ -557,7 +557,6 @@ export function InvoicePreview({ invoice }: InvoicePreviewProps) {
           key={pageIdx}
           style={{
             width: "100%",
-            maxWidth: 560,
             aspectRatio: `${17} / ${22}`,
             backgroundColor: "#ffffff",
             borderRadius: 8,

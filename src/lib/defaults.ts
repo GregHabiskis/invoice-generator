@@ -40,6 +40,7 @@ function nextLineItemId(): string {
 export function createDefaultFromAddress(): Address {
   return {
     name: "Ringlume",
+    phone: "+8801951-284128",
     website: "ringlume.com",
     email: "support@ringlume.com",
     street: "05, Pabla Sobuj Songho Field Road, Daulatpur",
@@ -53,6 +54,7 @@ export function createDefaultFromAddress(): Address {
 export function createDefaultToAddress(): Address {
   return {
     name: "",
+    phone: "",
     website: "",
     email: "",
     street: "",
@@ -75,6 +77,16 @@ export function createDefaultPaymentDetails(): PaymentDetails {
   };
 }
 
+function li(desc: string, qty: number, price: number) {
+  return {
+    id: nextLineItemId(),
+    description: desc,
+    quantity: qty,
+    unitPrice: price,
+    taxRate: 0,
+  };
+}
+
 export function createDefaultLineItem() {
   return {
     id: nextLineItemId(),
@@ -93,9 +105,20 @@ export function createDefaultInvoice(): Invoice {
     dueOn: addDaysISO(today, 7),
     from: createDefaultFromAddress(),
     to: createDefaultToAddress(),
-    lineItems: [createDefaultLineItem()],
+    lineItems: [
+      li("Basic Tier: Managed Virtual Receptionist Service — Monthly (Sep 01 - Sep 30)", 1, 299),
+      li("Pro Tier: Managed Virtual Receptionist Service — Monthly (Sep 01 - Sep 30)", 1, 599),
+      li("Plus Tier: Managed Virtual Receptionist Service — Monthly (Sep 01 - Sep 30)", 1, 999),
+      li("Max Tier - Managed Virtual Receptionist Service - Monthly (Sep 01 - Sep 30)", 1, 1999),
+      li("Service Setup & Deployment (One-time fee)", 1, 1200),
+      li("Overage: [Additional used call minutes] minutes beyond included allowance — $0.20/min", 90, 0.20),
+      li("Basic Tier: Managed Virtual Receptionist Service — Annually (Sep 01, 2026 - Sep 01, 2027)", 1, 2999),
+      li("Pro Tier: Managed Virtual Receptionist Service — Annually (Sep 01, 2026 - Sep 01, 2027)", 1, 5999),
+      li("Plus Tier: Managed Virtual Receptionist Service — Annually (Sep 01, 2026 - Sep 01, 2027)", 1, 9999),
+      li("Max Tier: Managed Virtual Receptionist Service — Annually (Sep 01, 2026 - Sep 01, 2027)", 1, 19999),
+    ],
     memo: "",
-    taxEnabled: true,
+    taxEnabled: false,
     paymentDetails: createDefaultPaymentDetails(),
     logoUrl: "/Ringlume-Logo-No-Background.png",
   };

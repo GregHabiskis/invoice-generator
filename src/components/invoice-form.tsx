@@ -38,6 +38,7 @@ function AddressFields({
       <label className="text-sm font-medium text-gray-700">{label}</label>
       <div className="space-y-2">
         {field("name", "Company / Name")}
+        {field("phone", "Phone No.")}
         {field("website", "Website")}
         {field("email", "Email", "email")}
         {field("street", "Street Address")}

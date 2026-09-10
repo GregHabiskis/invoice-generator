@@ -63,9 +63,6 @@ export default function Home() {
             <div className="sticky top-20">
               <div className="mb-3 flex items-center justify-between">
                 <h2 className="text-sm font-medium text-gray-500">Preview</h2>
-                <span className="text-xs text-gray-400">
-                  17:22 ratio &middot; PDF ready
-                </span>
               </div>
               <div className="flex justify-center overflow-hidden rounded-xl bg-gray-200/50 p-4 sm:p-6">
                 <InvoicePreview invoice={invoice} />

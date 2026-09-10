@@ -180,7 +180,7 @@ const s = StyleSheet.create({
     fontFamily: F,
     fontSize: TYPO.subDesc,
     color: GRAY_400,
-    marginTop: 1,
+    marginTop: 3,
   },
   tdRight: {
     fontFamily: F,

@@ -265,7 +265,7 @@ function SectionRenderer({
                 </span>
               )}
             </span>
-            <div style={{ fontSize: TYPO.subDesc, color: "#9ca3af", marginTop: 1 }}>
+            <div style={{ fontSize: TYPO.subDesc, color: "#9ca3af", marginTop: 3 }}>
               {formatCurrency(calculateLineUnitTotal(item))}
               {invoice.taxEnabled && item.taxRate > 0 && (
                 <span>

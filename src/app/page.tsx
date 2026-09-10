@@ -64,7 +64,7 @@ export default function Home() {
               <div className="mb-3 flex items-center justify-between">
                 <h2 className="text-sm font-medium text-gray-500">Preview</h2>
               </div>
-              <div className="flex justify-center overflow-hidden rounded-xl bg-gray-200/50 p-4 sm:p-6">
+              <div className="flex justify-center overflow-hidden rounded-xl bg-gray-200/50 p-2 sm:p-3">
                 <InvoicePreview invoice={invoice} />
               </div>
             </div>

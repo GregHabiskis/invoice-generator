@@ -9,6 +9,9 @@ interface LineItemsEditorProps {
   taxEnabled: boolean;
 }
 
+const GRID_WITH_TAX = "grid-cols-[1fr_70px_80px_70px_90px_32px]";
+const GRID_NO_TAX = "grid-cols-[1fr_70px_80px_90px_32px]";
+
 export function LineItemsEditor({ items, onChange, taxEnabled }: LineItemsEditorProps) {
   const updateItem = (id: string, field: keyof LineItem, value: string | number) => {
     onChange(
@@ -36,17 +39,15 @@ export function LineItemsEditor({ items, onChange, taxEnabled }: LineItemsEditor
     onChange(items.filter((item) => item.id !== id));
   };
 
+  const gridClass = taxEnabled ? GRID_WITH_TAX : GRID_NO_TAX;
+
   return (
     <div className="space-y-3">
       <label className="text-sm font-medium text-gray-700">Line Items</label>
 
       {/* Header row */}
       <div
-        className={`hidden gap-2 text-xs font-medium text-gray-500 sm:grid ${
-          taxEnabled
-            ? "grid-cols-[1fr_70px_80px_70px_90px_32px]"
-            : "grid-cols-[1fr_70px_80px_90px_32px]"
-        }`}
+        className={`hidden text-xs font-medium text-gray-500 sm:grid ${gridClass}`}
       >
         <span>Description</span>
         <span>Qty</span>
@@ -59,11 +60,7 @@ export function LineItemsEditor({ items, onChange, taxEnabled }: LineItemsEditor
       {items.map((item) => (
         <div
           key={item.id}
-          className={`grid grid-cols-1 gap-2 rounded-lg border border-gray-200 p-3 sm:grid-cols ${
-            taxEnabled
-              ? "grid-cols-[1fr_70px_80px_70px_90px_32px]"
-              : "grid-cols-[1fr_70px_80px_90px_32px]"
-          }`}
+          className={`grid grid-cols-1 gap-2 rounded-lg border border-gray-200 p-3 sm:grid ${gridClass}`}
         >
           <input
             type="text"

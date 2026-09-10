@@ -557,12 +557,13 @@ export function InvoicePreview({ invoice }: InvoicePreviewProps) {
           key={pageIdx}
           style={{
             width: "100%",
+            maxWidth: "100%",
             aspectRatio: `${17} / ${22}`,
             backgroundColor: "#ffffff",
             borderRadius: 8,
             boxShadow: "0 4px 24px rgba(0,0,0,0.12)",
             border: "1px solid #e5e7eb",
-            padding: "5.6%", // ~40/712 ≈ 5.6% for padding ratio
+            padding: "4%",
             display: "flex",
             flexDirection: "column",
             overflow: "hidden",

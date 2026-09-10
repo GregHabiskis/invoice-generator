@@ -1,0 +1,131 @@
+"use client";
+
+import type { LineItem } from "@/lib/types";
+import { calculateLineTotal, formatCurrency } from "@/lib/calculations";
+
+interface LineItemsEditorProps {
+  items: LineItem[];
+  onChange: (items: LineItem[]) => void;
+  taxEnabled: boolean;
+}
+
+export function LineItemsEditor({ items, onChange, taxEnabled }: LineItemsEditorProps) {
+  const updateItem = (id: string, field: keyof LineItem, value: string | number) => {
+    onChange(
+      items.map((item) =>
+        item.id === id ? { ...item, [field]: value } : item
+      )
+    );
+  };
+
+  const addItem = () => {
+    onChange([
+      ...items,
+      {
+        id: `line-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        description: "",
+        quantity: 1,
+        unitPrice: 0,
+        taxRate: 0,
+      },
+    ]);
+  };
+
+  const removeItem = (id: string) => {
+    if (items.length <= 1) return;
+    onChange(items.filter((item) => item.id !== id));
+  };
+
+  return (
+    <div className="space-y-3">
+      <label className="text-sm font-medium text-gray-700">Line Items</label>
+
+      {/* Header row */}
+      <div
+        className={`hidden gap-2 text-xs font-medium text-gray-500 sm:grid ${
+          taxEnabled
+            ? "grid-cols-[1fr_70px_80px_70px_90px_32px]"
+            : "grid-cols-[1fr_70px_80px_90px_32px]"
+        }`}
+      >
+        <span>Description</span>
+        <span>Qty</span>
+        <span>Unit Price</span>
+        {taxEnabled && <span>Tax %</span>}
+        <span className="text-right">Total</span>
+        <span />
+      </div>
+
+      {items.map((item) => (
+        <div
+          key={item.id}
+          className={`grid grid-cols-1 gap-2 rounded-lg border border-gray-200 p-3 sm:grid-cols ${
+            taxEnabled
+              ? "grid-cols-[1fr_70px_80px_70px_90px_32px]"
+              : "grid-cols-[1fr_70px_80px_90px_32px]"
+          }`}
+        >
+          <input
+            type="text"
+            placeholder="Item description"
+            value={item.description}
+            onChange={(e) => updateItem(item.id, "description", e.target.value)}
+            className="rounded-md border border-gray-200 px-3 py-2 text-sm focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
+          />
+          <input
+            type="number"
+            min="0"
+            step="1"
+            value={item.quantity || ""}
+            onChange={(e) => updateItem(item.id, "quantity", Number(e.target.value) || 0)}
+            className="rounded-md border border-gray-200 px-3 py-2 text-sm focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
+          />
+          <input
+            type="number"
+            min="0"
+            step="0.01"
+            value={item.unitPrice || ""}
+            onChange={(e) => updateItem(item.id, "unitPrice", Number(e.target.value) || 0)}
+            className="rounded-md border border-gray-200 px-3 py-2 text-sm focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
+          />
+          {taxEnabled && (
+            <input
+              type="number"
+              min="0"
+              max="100"
+              step="0.1"
+              value={item.taxRate || ""}
+              onChange={(e) => updateItem(item.id, "taxRate", Number(e.target.value) || 0)}
+              className="rounded-md border border-gray-200 px-3 py-2 text-sm focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
+            />
+          )}
+          <div className="flex items-center justify-end rounded-md bg-gray-50 px-3 py-2 text-sm font-medium text-gray-700">
+            {formatCurrency(calculateLineTotal(item, taxEnabled))}
+          </div>
+          <button
+            type="button"
+            onClick={() => removeItem(item.id)}
+            disabled={items.length <= 1}
+            className="flex items-center justify-center rounded-md text-gray-400 transition-colors hover:bg-red-50 hover:text-red-500 disabled:cursor-not-allowed disabled:opacity-30"
+            title="Remove item"
+          >
+            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      ))}
+
+      <button
+        type="button"
+        onClick={addItem}
+        className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-gray-300 py-2.5 text-sm text-gray-600 transition-colors hover:border-green-400 hover:bg-green-50/30 hover:text-green-700"
+      >
+        <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+        </svg>
+        Add line item
+      </button>
+    </div>
+  );
+}

@@ -174,7 +174,6 @@ const s = StyleSheet.create({
     fontSize: TYPO.tableContent,
     fontWeight: "600",
     color: GRAY_800,
-    flex: 3,
   },
   tdSubDesc: {
     fontFamily: F,
@@ -407,7 +406,7 @@ function renderSection(
       const item = invoice.lineItems[idx];
       return (
         <View key={`item-${idx}`} style={s.tableRow}>
-          <View style={{ flex: 3, paddingRight: 8 }}>
+          <View style={{ flex: 3, paddingRight: 8, flexDirection: "column" }}>
             <Text style={s.tdDesc}>
               {item.description || "Untitled item"}
             </Text>

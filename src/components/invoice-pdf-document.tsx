@@ -29,20 +29,20 @@ import {
   type SectionType,
 } from "@/lib/invoice-layout";
 
-// Register Inter font
+// Register Inter font (TTF — woff2 is not supported by fontkit)
 Font.register({
   family: "Inter",
   fonts: [
     {
-      src: "https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuBWYAZ9hiJ-Ek-_EeA.woff2",
+      src: "/fonts/Inter-Regular.ttf",
       fontWeight: 400,
     },
     {
-      src: "https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fAZ9hiJ-Ek-_EeA.woff2",
+      src: "/fonts/Inter-SemiBold.ttf",
       fontWeight: 600,
     },
     {
-      src: "https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYAZ9hiJ-Ek-_EeA.woff2",
+      src: "/fonts/Inter-Bold.ttf",
       fontWeight: 700,
     },
   ],

@@ -42,9 +42,9 @@ export function createDefaultFromAddress(): Address {
     name: "Ringlume",
     website: "ringlume.com",
     email: "support@ringlume.com",
-    street: "Pabla Sobuj Songho Field Road, Daulatpur",
+    street: "05, Pabla Sobuj Songho Field Road, Daulatpur",
     city: "Khulna",
-    state: "05",
+    state: "",
     postalCode: "9202",
     country: "Bangladesh",
   };

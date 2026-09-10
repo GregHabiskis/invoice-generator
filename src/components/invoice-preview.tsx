@@ -29,8 +29,10 @@ function formatAddressLines(addr: Invoice["from"]) {
   const addressParts = [addr.street, addr.city, addr.state, addr.postalCode]
     .filter(Boolean)
     .join(", ");
-  if (addressParts) lines.push(addressParts);
-  if (addr.country) lines.push(addr.country);
+  if (addressParts) {
+    const line = addr.country ? `${addressParts}, ${addr.country}` : addressParts;
+    lines.push(line);
+  }
   return lines;
 }
 

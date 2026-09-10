@@ -167,7 +167,7 @@ const s = StyleSheet.create({
     flexDirection: "row",
     borderBottomWidth: 0.5,
     borderBottomColor: GRAY_100,
-    paddingVertical: 8,
+    paddingVertical: 10,
   },
   tdDesc: {
     fontFamily: F,

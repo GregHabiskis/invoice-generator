@@ -252,7 +252,7 @@ function SectionRenderer({
           style={{
           display: "flex",
           borderBottom: "1px solid #f3f4f6",
-          padding: "8px 0",
+          padding: "10px 0",
           fontSize: TYPO.tableContent,
             fontFamily: "Inter, sans-serif",
           }}

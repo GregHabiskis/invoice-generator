@@ -38,7 +38,7 @@ const SPACING = {
   addressLabelMb: 4,
   addressLineH: 11,
   tableHeaderH: 18,
-  lineItemH: 30,
+  lineItemH: 34,
   memoLabelH: 14,
   memoLineH: 11,
   totalsRowH: 16,

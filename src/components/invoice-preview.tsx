@@ -250,10 +250,10 @@ function SectionRenderer({
       return (
         <div
           style={{
-            display: "flex",
-            borderBottom: "1px solid #f3f4f6",
-            padding: "5px 0",
-            fontSize: TYPO.tableContent,
+          display: "flex",
+          borderBottom: "1px solid #f3f4f6",
+          padding: "8px 0",
+          fontSize: TYPO.tableContent,
             fontFamily: "Inter, sans-serif",
           }}
         >
@@ -450,12 +450,10 @@ function SectionRenderer({
         >
           <p
             style={{
-              fontSize: TYPO.paymentSectionLabel,
+              fontSize: 11,
               fontWeight: 600,
-              color: "#9ca3af",
-              textTransform: "uppercase",
-              letterSpacing: 1,
-              marginBottom: 6,
+              color: "#1f2937",
+              marginBottom: 8,
               fontFamily: "Inter, sans-serif",
             }}
           >

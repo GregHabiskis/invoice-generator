@@ -167,7 +167,7 @@ const s = StyleSheet.create({
     flexDirection: "row",
     borderBottomWidth: 0.5,
     borderBottomColor: GRAY_100,
-    paddingVertical: 5,
+    paddingVertical: 8,
   },
   tdDesc: {
     fontFamily: F,
@@ -266,12 +266,10 @@ const s = StyleSheet.create({
   },
   paymentLabel: {
     fontFamily: F,
-    fontSize: TYPO.paymentSectionLabel,
+    fontSize: 11,
     fontWeight: "600",
-    color: GRAY_400,
-    textTransform: "uppercase",
-    letterSpacing: 1,
-    marginBottom: 6,
+    color: GRAY_800,
+    marginBottom: 8,
   },
   paymentFieldLabel: {
     fontFamily: F,

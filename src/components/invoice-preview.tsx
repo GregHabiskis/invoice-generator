@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Invoice } from "@/lib/types";
 import {
   calculateSubtotal,
@@ -14,7 +15,11 @@ import {
 import { formatDateDisplay } from "@/lib/defaults";
 import {
   computePages,
+  PAGE_WIDTH,
+  PAGE_HEIGHT,
+  PADDING,
   TYPO,
+  type LayoutPage,
   type SectionType,
 } from "@/lib/invoice-layout";
 import { resolvePaymentLink } from "@/lib/payment-link";
@@ -438,17 +443,6 @@ function SectionRenderer({
         lineHeight: 1.2,
         fontFamily: "Inter, sans-serif",
       } as const;
-      const urlStyle = {
-        marginTop: 5,
-        fontSize: 7.5,
-        color: "#6b7280",
-        textDecoration: "none",
-        maxWidth: "100%",
-        overflow: "hidden",
-        textOverflow: "ellipsis",
-        whiteSpace: "nowrap",
-        fontFamily: "Inter, sans-serif",
-      } as const;
 
       return (
         <div
@@ -456,7 +450,8 @@ function SectionRenderer({
             marginTop: 12,
             display: "flex",
             flexDirection: "column",
-            alignItems: "flex-start",
+            alignItems: "center",
+            textAlign: "center",
             fontFamily: "Inter, sans-serif",
           }}
         >
@@ -467,15 +462,6 @@ function SectionRenderer({
             style={buttonStyle}
           >
             {link.label}
-          </a>
-          <a
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={urlStyle}
-            title={link.href}
-          >
-            {link.displayUrl}
           </a>
           {hasPayment && (
             <p
@@ -616,70 +602,152 @@ function SectionRenderer({
 
 // --- Main preview component ---
 
-export function InvoicePreview({ invoice }: InvoicePreviewProps) {
-  const pages = computePages(invoice);
+const DESIGN_WIDTH = PAGE_WIDTH;
+const DESIGN_HEIGHT = PAGE_HEIGHT;
+
+// Layout effect on the client (measure before paint, no flash); effect on the
+// server, where layout effects never run, to avoid hydration warnings.
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+function PreviewPage({
+  page,
+  invoice,
+  pageIdx,
+  totalPages,
+  scale,
+}: {
+  page: LayoutPage;
+  invoice: Invoice;
+  pageIdx: number;
+  totalPages: number;
+  scale: number;
+}) {
+  const pageRef = useRef<HTMLDivElement | null>(null);
+  const [pageHeight, setPageHeight] = useState(DESIGN_HEIGHT);
+
+  useIsomorphicLayoutEffect(() => {
+    const node = pageRef.current;
+    if (!node) return;
+    const measure = () => setPageHeight(node.offsetHeight);
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div
+      style={{
+        position: "relative",
+        width: "100%",
+        minWidth: 0,
+        // Match the wrapper height to the scaled page so nothing is clipped.
+        height: Math.ceil(pageHeight * scale),
+        overflow: "hidden",
+        borderRadius: 8,
+        backgroundColor: "#ffffff",
+        boxShadow: "0 4px 24px rgba(0,0,0,0.12)",
+      }}
+    >
+      {/* Fixed-size design canvas, scaled down to the available width. */}
+      <div
+        ref={pageRef}
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: DESIGN_WIDTH,
+          minHeight: DESIGN_HEIGHT,
+          backgroundColor: "#ffffff",
+          border: "1px solid #e5e7eb",
+          borderRadius: 8,
+          padding: PADDING,
+          display: "flex",
+          flexDirection: "column",
+          transform: `scale(${scale})`,
+          transformOrigin: "top left",
+          boxSizing: "border-box",
+        }}
+      >
+        {page.sections.map((section, sIdx) => {
+          if (section.type === "footer") {
+            // Footer is rendered at the bottom of the page content
+            return null;
+          }
+          return (
+            <SectionRenderer
+              key={sIdx}
+              type={section.type}
+              invoice={invoice}
+              lineItemIndex={section.lineItemIndex}
+            />
+          );
+        })}
+        {/* Footer */}
+        <div style={{ marginTop: "auto" }}>
+          <SectionRenderer type="footer" invoice={invoice} />
+        </div>
+        {totalPages > 1 && (
+          <div
+            style={{
+              position: "absolute",
+              bottom: 8,
+              right: 12,
+              fontSize: TYPO.footer,
+              color: "#9ca3af",
+              fontFamily: "Inter, sans-serif",
+            }}
+          >
+            Page {pageIdx + 1} of {totalPages}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function InvoicePreview({ invoice }: InvoicePreviewProps) {
+  const pages = computePages(invoice);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [availableWidth, setAvailableWidth] = useState(0);
+
+  useIsomorphicLayoutEffect(() => {
+    const node = containerRef.current;
+    if (!node) return;
+    const measure = () =>
+      setAvailableWidth(node.getBoundingClientRect().width);
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  const scale =
+    availableWidth > 0 ? Math.min(1, availableWidth / DESIGN_WIDTH) : 1;
+
+  return (
+    <div
+      ref={containerRef}
       style={{
         display: "flex",
         flexDirection: "column",
         gap: 16,
         width: "100%",
+        minWidth: 0,
       }}
     >
       {pages.map((page, pageIdx) => (
-        <div
+        <PreviewPage
           key={pageIdx}
-          style={{
-            width: "100%",
-            maxWidth: "100%",
-            aspectRatio: `${17} / ${22}`,
-            backgroundColor: "#ffffff",
-            borderRadius: 8,
-            boxShadow: "0 4px 24px rgba(0,0,0,0.12)",
-            border: "1px solid #e5e7eb",
-            padding: "4%",
-            display: "flex",
-            flexDirection: "column",
-            overflow: "hidden",
-            position: "relative",
-            boxSizing: "border-box" as const,
-          }}
-        >
-          {page.sections.map((section, sIdx) => {
-            if (section.type === "footer") {
-              // Footer is positioned absolutely at bottom
-              return null;
-            }
-            return (
-              <SectionRenderer
-                key={sIdx}
-                type={section.type}
-                invoice={invoice}
-                lineItemIndex={section.lineItemIndex}
-              />
-            );
-          })}
-          {/* Footer */}
-          <div style={{ marginTop: "auto" }}>
-            <SectionRenderer type="footer" invoice={invoice} />
-          </div>
-          {pages.length > 1 && (
-            <div
-              style={{
-                position: "absolute",
-                bottom: 8,
-                right: 12,
-                fontSize: TYPO.footer,
-                color: "#9ca3af",
-                fontFamily: "Inter, sans-serif",
-              }}
-            >
-              Page {pageIdx + 1} of {pages.length}
-            </div>
-          )}
-        </div>
+          page={page}
+          invoice={invoice}
+          pageIdx={pageIdx}
+          totalPages={pages.length}
+          scale={scale}
+        />
       ))}
     </div>
   );

@@ -1,10 +1,7 @@
 export interface ResolvedPaymentLink {
   href: string;
-  displayUrl: string;
   label: string;
 }
-
-const DISPLAY_MAX_LENGTH = 64;
 
 function normalizePaymentUrl(raw: string): string | null {
   const trimmed = raw.trim();
@@ -44,11 +41,6 @@ export function getPaymentLinkError(rawUrl: string): string | null {
     : "Enter a valid payment link starting with https:// (or leave empty).";
 }
 
-export function truncateUrlForDisplay(url: string): string {
-  if (url.length <= DISPLAY_MAX_LENGTH) return url;
-  return `${url.slice(0, DISPLAY_MAX_LENGTH - 1)}…`;
-}
-
 export function resolvePaymentLink(
   rawUrl: string,
   rawLabel: string
@@ -57,7 +49,6 @@ export function resolvePaymentLink(
   if (!href) return null;
   return {
     href,
-    displayUrl: truncateUrlForDisplay(href),
     label: rawLabel.trim() || "Pay Online",
   };
 }

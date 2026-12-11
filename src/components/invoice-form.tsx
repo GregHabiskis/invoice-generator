@@ -30,12 +30,12 @@ function AddressFields({
       placeholder={placeholder}
       value={address[key]}
       onChange={(e) => onChange({ ...address, [key]: e.target.value })}
-      className="w-full rounded-md border border-gray-200 px-3 py-2 text-sm focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
+      className="w-full min-w-0 rounded-md border border-gray-200 px-3 py-2 text-sm focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
     />
   );
 
   return (
-    <div className="space-y-2">
+    <div className="min-w-0 space-y-2">
       <label className="text-sm font-medium text-gray-700">{label}</label>
       <div className="space-y-2">
         {field("name", "Company / Name")}
@@ -88,17 +88,17 @@ export function InvoiceForm({ invoice, onChange }: InvoiceFormProps) {
       </div>
 
       {/* Dates */}
-      <div className="grid grid-cols-2 gap-4">
-        <div className="space-y-2">
+      <div className="grid grid-cols-2 gap-2 sm:gap-4">
+        <div className="min-w-0 space-y-2">
           <label className="text-sm font-medium text-gray-700">Issued On</label>
           <input
             type="date"
             value={invoice.issuedOn}
             onChange={(e) => handleIssuedOnChange(e.target.value)}
-            className="w-full rounded-md border border-gray-200 px-3 py-2 text-sm focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
+            className="w-full min-w-0 rounded-md border border-gray-200 px-3 py-2 text-sm focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
           />
         </div>
-        <div className="space-y-2">
+        <div className="min-w-0 space-y-2">
           <label className="text-sm font-medium text-gray-700">
             Due On
             <span className="ml-1 text-xs font-normal text-gray-400">(auto +7d)</span>
@@ -107,7 +107,7 @@ export function InvoiceForm({ invoice, onChange }: InvoiceFormProps) {
             type="date"
             value={invoice.dueOn}
             onChange={(e) => update({ dueOn: e.target.value })}
-            className="w-full rounded-md border border-gray-200 px-3 py-2 text-sm focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
+            className="w-full min-w-0 rounded-md border border-gray-200 px-3 py-2 text-sm focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
           />
         </div>
       </div>
@@ -248,7 +248,7 @@ export function InvoiceForm({ invoice, onChange }: InvoiceFormProps) {
                   },
                 })
               }
-              className="w-full rounded-md border border-gray-200 px-3 py-2 text-sm focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
+              className="w-full min-w-0 rounded-md border border-gray-200 px-3 py-2 text-sm focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
             />
             <input
               type="text"
@@ -262,7 +262,7 @@ export function InvoiceForm({ invoice, onChange }: InvoiceFormProps) {
                   },
                 })
               }
-              className="w-full rounded-md border border-gray-200 px-3 py-2 text-sm focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
+              className="w-full min-w-0 rounded-md border border-gray-200 px-3 py-2 text-sm focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
             />
           </div>
           <input
@@ -320,7 +320,7 @@ export function InvoiceForm({ invoice, onChange }: InvoiceFormProps) {
                   },
                 })
               }
-              className="w-full rounded-md border border-gray-200 px-3 py-2 text-sm focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
+              className="w-full min-w-0 rounded-md border border-gray-200 px-3 py-2 text-sm focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
             />
             <input
               type="text"
@@ -334,7 +334,7 @@ export function InvoiceForm({ invoice, onChange }: InvoiceFormProps) {
                   },
                 })
               }
-              className="w-full rounded-md border border-gray-200 px-3 py-2 text-sm focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
+              className="w-full min-w-0 rounded-md border border-gray-200 px-3 py-2 text-sm focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
             />
           </div>
         </div>

@@ -259,7 +259,7 @@ const s = StyleSheet.create({
   // Online payment
   onlinePaymentSection: {
     marginTop: 12,
-    alignItems: "flex-start",
+    alignItems: "center",
   },
   onlinePaymentButton: {
     backgroundColor: ACCENT,
@@ -273,14 +273,6 @@ const s = StyleSheet.create({
     fontWeight: "600",
     color: "#ffffff",
     lineHeight: 1.2,
-  },
-  onlinePaymentUrl: {
-    marginTop: 5,
-  },
-  onlinePaymentUrlText: {
-    fontFamily: F,
-    fontSize: 7.5,
-    color: GRAY_500,
   },
   onlinePaymentCaption: {
     fontFamily: F,
@@ -514,9 +506,6 @@ function renderSection(
         <View key="onlinePayment" style={s.onlinePaymentSection}>
           <Link href={link.href} style={s.onlinePaymentButton}>
             <Text style={s.onlinePaymentButtonText}>{link.label}</Text>
-          </Link>
-          <Link href={link.href} style={s.onlinePaymentUrl}>
-            <Text style={s.onlinePaymentUrlText}>{link.displayUrl}</Text>
           </Link>
           {hasPayment && (
             <Text style={s.onlinePaymentCaption}>Or pay by bank transfer</Text>

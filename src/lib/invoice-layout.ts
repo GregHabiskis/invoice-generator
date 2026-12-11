@@ -140,9 +140,9 @@ function sectionHeight(type: SectionType, invoice: Invoice): number {
         invoice.onlinePayment.buttonLabel
       );
       if (!link) return 0;
-      // marginTop (12) + button (~24) + url gap/line (5 + 10)
+      // marginTop (12) + button (~24)
       // + caption gap/line (10 + 10) only when a bank box follows.
-      return 12 + 24 + 5 + 10 + (hasBankPayment(invoice) ? 10 + 10 : 0);
+      return 12 + 24 + (hasBankPayment(invoice) ? 10 + 10 : 0);
     }
     case "paymentDetails": {
       return hasBankPayment(invoice) ? estimatePaymentHeight() : 0;

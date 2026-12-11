@@ -107,9 +107,14 @@ function formatMonthDay(dateISO: string): string {
   return `${MONTH_SHORT[month - 1]} ${String(day).padStart(2, "0")}`;
 }
 
+function formatMonthDayYear(dateISO: string): string {
+  return `${formatMonthDay(dateISO)}, ${dateISO.split("-")[0]}`;
+}
+
 export function createDefaultInvoice(): Invoice {
   const today = getTodayISO();
   const monthlyPeriod = `${formatMonthDay(today)} - ${formatMonthDay(addDaysISO(today, 30))}`;
+  const annualPeriod = `${formatMonthDayYear(today)} - ${formatMonthDayYear(addDaysISO(today, 365))}`;
   return {
     invoiceNumber: "",
     issuedOn: today,
@@ -123,10 +128,10 @@ export function createDefaultInvoice(): Invoice {
       li(`Max Tier: For high-volume operations — Monthly (${monthlyPeriod})`, 1, 1599),
       li("Service Setup & Deployment (One-time fee)", 1, 800),
       li("Overage: [Additional used call minutes] minutes beyond included allowance — $0.20/min", 90, 0.20),
-      li("Basic Tier: Managed Virtual Receptionist Service — Annually (Sep 01, 2026 - Sep 01, 2027)", 1, 2990),
-      li("Pro Tier: Managed Virtual Receptionist Service — Annually (Sep 01, 2026 - Sep 01, 2027)", 1, 5990),
-      li("Plus Tier: Managed Virtual Receptionist Service — Annually (Sep 01, 2026 - Sep 01, 2027)", 1, 9990),
-      li("Max Tier: Managed Virtual Receptionist Service — Annually (Sep 01, 2026 - Sep 01, 2027)", 1, 15990),
+      li(`Basic Tier: Managed Virtual Receptionist Service — Annually (${annualPeriod})`, 1, 2990),
+      li(`Pro Tier: Managed Virtual Receptionist Service — Annually (${annualPeriod})`, 1, 5990),
+      li(`Plus Tier: Managed Virtual Receptionist Service — Annually (${annualPeriod})`, 1, 9990),
+      li(`Max Tier: Managed Virtual Receptionist Service — Annually (${annualPeriod})`, 1, 15990),
     ],
     memo: "",
     taxEnabled: false,

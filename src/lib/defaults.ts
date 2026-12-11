@@ -120,6 +120,7 @@ export function createDefaultInvoice(): Invoice {
     memo: "",
     taxEnabled: false,
     paymentDetails: createDefaultPaymentDetails(),
+    onlinePayment: { url: "", buttonLabel: "Pay Online" },
     logoUrl: "/Ringlume-Logo-No-Background.png",
   };
 }

@@ -17,6 +17,7 @@ import {
   TYPO,
   type SectionType,
 } from "@/lib/invoice-layout";
+import { resolvePaymentLink } from "@/lib/payment-link";
 
 interface InvoicePreviewProps {
   invoice: Invoice;
@@ -414,6 +415,84 @@ function SectionRenderer({
         </div>
       );
 
+    case "onlinePayment": {
+      const link = resolvePaymentLink(
+        invoice.onlinePayment.url,
+        invoice.onlinePayment.buttonLabel
+      );
+      if (!link) return null;
+
+      const pd = invoice.paymentDetails;
+      const hasPayment = Boolean(
+        pd.accountNumber || pd.routingNumber || pd.bankName || pd.beneficiaryName
+      );
+
+      const buttonStyle = {
+        backgroundColor: "#16a34a",
+        color: "#ffffff",
+        fontSize: 9,
+        fontWeight: 600,
+        padding: "7px 14px",
+        borderRadius: 6,
+        textDecoration: "none",
+        lineHeight: 1.2,
+        fontFamily: "Inter, sans-serif",
+      } as const;
+      const urlStyle = {
+        marginTop: 5,
+        fontSize: 7.5,
+        color: "#6b7280",
+        textDecoration: "none",
+        maxWidth: "100%",
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap",
+        fontFamily: "Inter, sans-serif",
+      } as const;
+
+      return (
+        <div
+          style={{
+            marginTop: 12,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-start",
+            fontFamily: "Inter, sans-serif",
+          }}
+        >
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={buttonStyle}
+          >
+            {link.label}
+          </a>
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={urlStyle}
+            title={link.href}
+          >
+            {link.displayUrl}
+          </a>
+          {hasPayment && (
+            <p
+              style={{
+                marginTop: 10,
+                fontSize: 7.5,
+                color: "#9ca3af",
+                fontFamily: "Inter, sans-serif",
+              }}
+            >
+              Or pay by bank transfer
+            </p>
+          )}
+        </div>
+      );
+    }
+
     case "paymentDetails": {
       const pd = invoice.paymentDetails;
       const hasPayment =
@@ -527,7 +606,6 @@ function SectionRenderer({
             {invoice.invoiceNumber && <span>#{invoice.invoiceNumber} &middot; </span>}
             {formatCurrency(total)} due {formatDateDisplay(invoice.dueOn)}
           </span>
-          <span>Page 1 of 1</span>
         </div>
       );
 

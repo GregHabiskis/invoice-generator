@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import { pdf } from "@react-pdf/renderer";
 import type { Invoice } from "@/lib/types";
 import { InvoicePDFDocument } from "./invoice-pdf-document";
+import { getPaymentLinkError } from "@/lib/payment-link";
 
 interface InvoicePDFDownloadProps {
   invoice: Invoice;
@@ -11,8 +12,10 @@ interface InvoicePDFDownloadProps {
 
 export function InvoicePDFDownload({ invoice }: InvoicePDFDownloadProps) {
   const [generating, setGenerating] = useState(false);
+  const paymentLinkError = getPaymentLinkError(invoice.onlinePayment.url);
 
   const handleDownload = useCallback(async () => {
+    if (paymentLinkError) return;
     setGenerating(true);
     try {
       const blob = await pdf(
@@ -31,12 +34,13 @@ export function InvoicePDFDownload({ invoice }: InvoicePDFDownloadProps) {
     } finally {
       setGenerating(false);
     }
-  }, [invoice]);
+  }, [invoice, paymentLinkError]);
 
   return (
     <button
       onClick={handleDownload}
-      disabled={generating}
+      disabled={generating || Boolean(paymentLinkError)}
+      title={paymentLinkError ?? undefined}
       className="flex items-center gap-2 rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all hover:bg-green-700 hover:shadow-md active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
     >
       {generating ? (

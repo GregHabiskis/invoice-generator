@@ -2,6 +2,7 @@
 
 import type { Invoice, Address } from "@/lib/types";
 import { addDaysISO } from "@/lib/defaults";
+import { getPaymentLinkError } from "@/lib/payment-link";
 import { LogoUpload } from "./logo-upload";
 import { LineItemsEditor } from "./line-items-editor";
 
@@ -58,6 +59,8 @@ function AddressFields({
 export function InvoiceForm({ invoice, onChange }: InvoiceFormProps) {
   const update = (patch: Partial<Invoice>) =>
     onChange({ ...invoice, ...patch });
+
+  const paymentLinkError = getPaymentLinkError(invoice.onlinePayment.url);
 
   const handleIssuedOnChange = (date: string) => {
     const newDue = addDaysISO(date, 7);
@@ -156,6 +159,71 @@ export function InvoiceForm({ invoice, onChange }: InvoiceFormProps) {
           rows={3}
           className="w-full rounded-md border border-gray-200 px-3 py-2 text-sm focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
         />
+      </div>
+
+      {/* Online Payment (optional) */}
+      <div className="space-y-3 rounded-md border border-gray-200 bg-gray-50/60 p-3">
+        <div className="space-y-1">
+          <label className="text-sm font-medium text-gray-700">
+            Online Payment (optional)
+          </label>
+          <p className="text-xs text-gray-400">
+            Optional. Leave empty to hide this section from the invoice.
+          </p>
+        </div>
+        <div className="space-y-2">
+          <div className="space-y-1">
+            <label className="text-xs font-medium text-gray-500">
+              Payment link
+            </label>
+            <input
+              type="url"
+              inputMode="url"
+              autoComplete="off"
+              spellCheck={false}
+              placeholder="https://..."
+              value={invoice.onlinePayment.url}
+              aria-invalid={paymentLinkError ? true : undefined}
+              onChange={(e) =>
+                update({
+                  onlinePayment: {
+                    ...invoice.onlinePayment,
+                    url: e.target.value,
+                  },
+                })
+              }
+              className={`w-full rounded-md border bg-white px-3 py-2 text-sm focus:outline-none focus:ring-1 ${
+                paymentLinkError
+                  ? "border-red-400 focus:border-red-500 focus:ring-red-500"
+                  : "border-gray-200 focus:border-green-500 focus:ring-green-500"
+              }`}
+            />
+            {paymentLinkError && (
+              <p className="text-xs text-red-600" role="alert">
+                {paymentLinkError}
+              </p>
+            )}
+          </div>
+          <div className="space-y-1">
+            <label className="text-xs font-medium text-gray-500">
+              Button label
+            </label>
+            <input
+              type="text"
+              placeholder="Pay Online"
+              value={invoice.onlinePayment.buttonLabel}
+              onChange={(e) =>
+                update({
+                  onlinePayment: {
+                    ...invoice.onlinePayment,
+                    buttonLabel: e.target.value,
+                  },
+                })
+              }
+              className="w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-sm focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
+            />
+          </div>
+        </div>
       </div>
 
       {/* Payment Details */}

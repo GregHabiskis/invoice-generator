@@ -1,4 +1,5 @@
 import type { Invoice, Address } from "./types";
+import { resolvePaymentLink } from "./payment-link";
 
 const PAGE_WIDTH = 612;
 const PAGE_HEIGHT = 792;
@@ -84,6 +85,7 @@ export type SectionType =
   | "tableHeader"
   | "lineItem"
   | "totalsAndMemo"
+  | "onlinePayment"
   | "paymentDetails"
   | "footer";
 
@@ -95,6 +97,15 @@ export interface LayoutSection {
 
 export interface LayoutPage {
   sections: LayoutSection[];
+}
+
+function hasBankPayment(invoice: Invoice): boolean {
+  return Boolean(
+    invoice.paymentDetails.accountNumber ||
+      invoice.paymentDetails.routingNumber ||
+      invoice.paymentDetails.bankName ||
+      invoice.paymentDetails.beneficiaryName
+  );
 }
 
 function sectionHeight(type: SectionType, invoice: Invoice): number {
@@ -123,13 +134,18 @@ function sectionHeight(type: SectionType, invoice: Invoice): number {
         SPACING.totalRowH;
       return Math.max(memoBlockH, totalsH) + 8;
     }
+    case "onlinePayment": {
+      const link = resolvePaymentLink(
+        invoice.onlinePayment.url,
+        invoice.onlinePayment.buttonLabel
+      );
+      if (!link) return 0;
+      // marginTop (12) + button (~24) + url gap/line (5 + 10)
+      // + caption gap/line (10 + 10) only when a bank box follows.
+      return 12 + 24 + 5 + 10 + (hasBankPayment(invoice) ? 10 + 10 : 0);
+    }
     case "paymentDetails": {
-      const hasPayment =
-        invoice.paymentDetails.accountNumber ||
-        invoice.paymentDetails.routingNumber ||
-        invoice.paymentDetails.bankName ||
-        invoice.paymentDetails.beneficiaryName;
-      return hasPayment ? estimatePaymentHeight() : 0;
+      return hasBankPayment(invoice) ? estimatePaymentHeight() : 0;
     }
     case "footer":
       return SPACING.footerH;
@@ -182,8 +198,19 @@ export function computePages(invoice: Invoice): LayoutPage[] {
   }
   pushSection({ type: "totalsAndMemo", height: totalsH });
 
-  // Payment Details — keep together
+  // Online Payment + Payment Details — keep together as one group so the
+  // pay block never sits alone at a page bottom with the bank box on the next.
   const paymentH = sectionHeight("paymentDetails", invoice);
+  const onlineH = sectionHeight("onlinePayment", invoice);
+  if (onlineH > 0) {
+    // +8 accounts for the payment box's marginTop in preview/PDF.
+    const groupH = onlineH + (paymentH > 0 ? paymentH + 8 : 0);
+    if (currentH + groupH > USABLE_HEIGHT && pages[pages.length - 1].sections.length > 0) {
+      pages.push({ sections: [] });
+      currentH = 0;
+    }
+    pushSection({ type: "onlinePayment", height: onlineH });
+  }
   if (paymentH > 0) {
     if (currentH + paymentH > USABLE_HEIGHT && pages[pages.length - 1].sections.length > 0) {
       pages.push({ sections: [] });

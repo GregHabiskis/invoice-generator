@@ -5,6 +5,7 @@ import {
   Text,
   View,
   Image,
+  Link,
   StyleSheet,
   Font,
 } from "@react-pdf/renderer";
@@ -28,6 +29,7 @@ import {
   TYPO,
   type SectionType,
 } from "@/lib/invoice-layout";
+import { resolvePaymentLink } from "@/lib/payment-link";
 
 // Register Inter font (TTF — woff2 is not supported by fontkit)
 Font.register({
@@ -254,6 +256,38 @@ const s = StyleSheet.create({
     fontWeight: "700",
     color: ACCENT,
   },
+  // Online payment
+  onlinePaymentSection: {
+    marginTop: 12,
+    alignItems: "flex-start",
+  },
+  onlinePaymentButton: {
+    backgroundColor: ACCENT,
+    paddingVertical: 7,
+    paddingHorizontal: 14,
+    borderRadius: 6,
+  },
+  onlinePaymentButtonText: {
+    fontFamily: F,
+    fontSize: 9,
+    fontWeight: "600",
+    color: "#ffffff",
+    lineHeight: 1.2,
+  },
+  onlinePaymentUrl: {
+    marginTop: 5,
+  },
+  onlinePaymentUrlText: {
+    fontFamily: F,
+    fontSize: 7.5,
+    color: GRAY_500,
+  },
+  onlinePaymentCaption: {
+    fontFamily: F,
+    fontSize: 7.5,
+    color: GRAY_400,
+    marginTop: 10,
+  },
   // Payment
   paymentSection: {
     border: 1,
@@ -463,6 +497,33 @@ function renderSection(
           </View>
         </View>
       );
+
+    case "onlinePayment": {
+      const link = resolvePaymentLink(
+        invoice.onlinePayment.url,
+        invoice.onlinePayment.buttonLabel
+      );
+      if (!link) return null;
+
+      const pd = invoice.paymentDetails;
+      const hasPayment = Boolean(
+        pd.accountNumber || pd.routingNumber || pd.bankName || pd.beneficiaryName
+      );
+
+      return (
+        <View key="onlinePayment" style={s.onlinePaymentSection}>
+          <Link href={link.href} style={s.onlinePaymentButton}>
+            <Text style={s.onlinePaymentButtonText}>{link.label}</Text>
+          </Link>
+          <Link href={link.href} style={s.onlinePaymentUrl}>
+            <Text style={s.onlinePaymentUrlText}>{link.displayUrl}</Text>
+          </Link>
+          {hasPayment && (
+            <Text style={s.onlinePaymentCaption}>Or pay by bank transfer</Text>
+          )}
+        </View>
+      );
+    }
 
     case "paymentDetails": {
       const pd = invoice.paymentDetails;

@@ -28,6 +28,11 @@ export interface PaymentDetails {
   network: string;
 }
 
+export interface OnlinePaymentDetails {
+  url: string;
+  buttonLabel: string;
+}
+
 export interface Invoice {
   invoiceNumber: string;
   issuedOn: string;
@@ -38,6 +43,7 @@ export interface Invoice {
   memo: string;
   taxEnabled: boolean;
   paymentDetails: PaymentDetails;
+  onlinePayment: OnlinePaymentDetails;
   logoUrl: string | null;
 }
 

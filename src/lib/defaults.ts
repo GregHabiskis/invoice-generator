@@ -97,8 +97,19 @@ export function createDefaultLineItem() {
   };
 }
 
+const MONTH_SHORT = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+] as const;
+
+function formatMonthDay(dateISO: string): string {
+  const [, month, day] = dateISO.split("-").map(Number);
+  return `${MONTH_SHORT[month - 1]} ${String(day).padStart(2, "0")}`;
+}
+
 export function createDefaultInvoice(): Invoice {
   const today = getTodayISO();
+  const monthlyPeriod = `${formatMonthDay(today)} - ${formatMonthDay(addDaysISO(today, 30))}`;
   return {
     invoiceNumber: "",
     issuedOn: today,
@@ -106,16 +117,16 @@ export function createDefaultInvoice(): Invoice {
     from: createDefaultFromAddress(),
     to: createDefaultToAddress(),
     lineItems: [
-      li("Basic Tier: Managed Virtual Receptionist Service — Monthly (Sep 01 - Sep 30)", 1, 299),
-      li("Pro Tier: Managed Virtual Receptionist Service — Monthly (Sep 01 - Sep 30)", 1, 599),
-      li("Plus Tier: Managed Virtual Receptionist Service — Monthly (Sep 01 - Sep 30)", 1, 999),
-      li("Max Tier - Managed Virtual Receptionist Service - Monthly (Sep 01 - Sep 30)", 1, 1999),
-      li("Service Setup & Deployment (One-time fee)", 1, 1200),
+      li(`Basic Tier: For independent arborists — Monthly (${monthlyPeriod})`, 1, 299),
+      li(`Pro Tier: For growing crews — Monthly (${monthlyPeriod})`, 1, 599),
+      li(`Plus Tier: For busy tree-care offices — Monthly (${monthlyPeriod})`, 1, 999),
+      li(`Max Tier: For high-volume operations — Monthly (${monthlyPeriod})`, 1, 1599),
+      li("Service Setup & Deployment (One-time fee)", 1, 800),
       li("Overage: [Additional used call minutes] minutes beyond included allowance — $0.20/min", 90, 0.20),
-      li("Basic Tier: Managed Virtual Receptionist Service — Annually (Sep 01, 2026 - Sep 01, 2027)", 1, 2999),
-      li("Pro Tier: Managed Virtual Receptionist Service — Annually (Sep 01, 2026 - Sep 01, 2027)", 1, 5999),
-      li("Plus Tier: Managed Virtual Receptionist Service — Annually (Sep 01, 2026 - Sep 01, 2027)", 1, 9999),
-      li("Max Tier: Managed Virtual Receptionist Service — Annually (Sep 01, 2026 - Sep 01, 2027)", 1, 19999),
+      li("Basic Tier: Managed Virtual Receptionist Service — Annually (Sep 01, 2026 - Sep 01, 2027)", 1, 2990),
+      li("Pro Tier: Managed Virtual Receptionist Service — Annually (Sep 01, 2026 - Sep 01, 2027)", 1, 5990),
+      li("Plus Tier: Managed Virtual Receptionist Service — Annually (Sep 01, 2026 - Sep 01, 2027)", 1, 9990),
+      li("Max Tier: Managed Virtual Receptionist Service — Annually (Sep 01, 2026 - Sep 01, 2027)", 1, 15990),
     ],
     memo: "",
     taxEnabled: false,
